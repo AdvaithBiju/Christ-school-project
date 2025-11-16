@@ -1,0 +1,56 @@
+<html>
+<head>
+  <title>IPHONE – PRODUCT INFO</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+  </style>
+</head>
+
+<body style="color:white">
+  <video class="bg" autoplay muted loop playsinline>
+    <source src="whitebg.mp4" type="video/mp4">
+  </video>
+
+  <div style="max-width:600px;margin-left:300px;padding:5px;">
+    <center>
+      <h2 style="color:black">IPHONE — iPhone 15</h2>
+      <img src="iphone.png" alt="iPhone" height="280"><br><br>
+
+      <table border="1" cellpadding="8"
+             style="background:rgba(0,0,0,0.70);color:#fff;border-color:#fff;width:400;">
+        <tr><td><b>Storage</b></td><td>128GB</td></tr>
+        <tr><td><b>Display</b></td><td>6.1&quot; Super Retina XDR</td></tr>
+        <tr><td><b>Cameras</b></td><td>48MP main + 12MP, 12MP front</td></tr>
+        <tr><td><b>Battery</b></td><td>All-day battery (USB-C)</td></tr>
+        <tr><td><b>Price</b></td><td id="hello1">₹79,900</td></tr>
+      </table>
+      <br>
+
+      <button onclick="discount()">APPLY DISCOUNT</button>
+      <button onclick="alert('Added to cart!')">BUY NOW</button>
+      <button onclick="window.location.href='mainpage.html'">BACK</button>
+    </center>
+  </div>
+
+  <script>
+    function discount() {
+      var x = new XMLHttpRequest();
+      x.onreadystatechange = function() {
+        if (this.readyState == 4 && this.status == 200) {
+          document.getElementById("hello1").innerHTML = this.responseText;
+        }
+      }
+      x.open("GET", "price1.txt", true);
+      x.send();
+    }
+  </script>
+</body>
+</html>

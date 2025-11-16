@@ -1,0 +1,53 @@
+<html>
+<head>
+<title>SAMSUNG – PRODUCT INFO</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;}
+</style>
+</head>
+
+<body style="color:white">
+<video class="bg" autoplay muted loop playsinline>
+<source src="whitebg.mp4" type="video/mp4">
+</video>
+
+<div style="max-width:600px;margin-left:305px; padding:5px;">
+
+<center>
+<h2 style="color:black">SAMSUNG — Galaxy A55 5G</h2>
+<img src="samsung.png" alt="Samsung" height="280"><br><br>
+
+<table border="1" cellpadding="8"
+style="background:rgba(0,0,0,0.70);color:#fff;border-color:#fff;width:400px;">
+<tr><td><b>Storage</b></td><td>8GB RAM / 256GB</td></tr>
+<tr><td><b>Display</b></td><td>6.6&quot; FHD+ Super AMOLED 120Hz</td></tr>
+<tr><td><b>Cameras</b></td><td>50MP + 12MP + 5MP, 32MP front</td></tr>
+<tr><td><b>Battery</b></td><td>5000 mAh, fast charging</td></tr>
+<tr><td><b>Price</b></td><td id="sprice">₹32,999</td></tr>
+</table>
+
+<br>
+
+<button onclick="sdiscount()">APPLY DISCOUNT</button>
+<button onclick="alert('Added to cart!')">BUY NOW</button>
+<button onclick="window.location.href='mainpage.html'">BACK</button>
+
+</center>
+</div>
+
+<script>
+function sdiscount(){
+var x=new XMLHttpRequest();
+x.onreadystatechange=function(){
+if(this.readyState==4 && this.status==200){
+document.getElementById("sprice").innerHTML=this.responseText;
+}
+}
+x.open("GET","pricesamsung.txt",true);
+x.send();
+}
+</script>
+
+</body>
+</html>

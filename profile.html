@@ -1,0 +1,87 @@
+<html>
+    <style>
+        .nav {
+      display: flex;
+      gap: 16px;
+      padding: 10px 16px;
+      
+      font-family: Arial;
+    }
+    .nav a {
+      color:white;
+    }
+    .nav a:hover { filter: brightness(0.8); }
+   
+.bg{
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+  }
+        </style>
+    <body style="color:white">
+        <video class="bg" autoplay muted loop playsinline>
+      <source src="mainbg.mp4" type="video/mp4">
+    </video>
+    <div class="nav">
+       
+    <a href="mainpage.html">Home</a>
+    <a href="cart.html">Cart</a>
+    <a href="about.html">About Us</a>
+    <a href="profile.html" style="margin-left: auto;">Profile</a>
+    
+  </div>
+  <hr>
+<div style="background:rgba(0,0,0,0.70);color:#fff;border-radius:8px;max-width:720px;margin-left:300px;padding:16px;border-radius:8px;">
+
+        <h3>FILL DETAILS</h3>
+<form>
+    NAME        <input type="text" placeholder="full name" id="name"><br>
+    ADDRESS     <input type="text" placeholder="full address" id="address"><br>
+    PHONE-NUMBER<input type="number" id="num" ><br>
+</form>
+    <button onclick=getinfo() style="border-radius:6px; padding:10px;background-color:white">SUBMIT</button><br>
+</div>
+<br>
+
+<br>
+<div style="background:rgba(0,0,0,0.70);color:#fff;border-radius:8px;max-width:720px;margin-left:300px;padding:16px;border-radius:8px;">
+
+<h3>YOUR INFO (LATEST)<h3>
+  <table border="1">
+  <tr>
+    <td>NAME</td>
+    <td><p id="n1"></p></td>
+  </tr>
+  <tr>
+    <td>ADDRESS</td>
+    <td><p id="n2"></p></td>
+  </tr>
+  <tr>
+    <td>PHONENUMBER</td>
+    <td><p id="n3"></p></td>
+  </tr>
+</table>
+
+</div>
+        <script>
+            function getinfo(){
+
+            
+var name=document.getElementById("name").value;
+var address=document.getElementById("address").value;
+var num=document.getElementById("num").value;
+document.getElementById("n1").innerHTML=name;
+document.getElementById("n2").innerHTML=address;
+document.getElementById("n3").innerHTML=num;
+
+
+
+}
+</script>
+<button onclick="window.location.href='order.html'">SEE ORDER HISTORY</button></center>
+
+    </body>
+</html>

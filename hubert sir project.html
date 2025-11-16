@@ -1,0 +1,51 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      #bg {
+        position: fixed; top: 0; left: 0;
+        width: 100vw; height: 100vh;
+        object-fit: cover; z-index: -1;
+      }
+    </style>
+  </head>
+
+  <body class="bg-dark text-white">
+    <video id="bg" autoplay muted loop playsinline>
+      <source src="bg.mp4" type="video/mp4">
+    </video>
+
+    <br><br><br>
+         <div style="background:rgba(0,0,0,0.70);color:#fff;border-radius:8px;max-width:720px;margin-left:300px;padding:16px;">
+
+    <center>
+      <h2 style="font-size: 60px;">WELCOME</h2>
+    
+
+  
+      <form id="logininfo">
+        NAME <input id="name" type="text"><br><br>
+        PASSWORD <input id="password" type="password"><br><br>
+        <input type="button" onclick="checkLogin()" value="SUBMIT">
+        <p id="message"></p>
+      </form>
+    </center>
+        </table>
+        </div>
+
+
+    <script>
+      function checkLogin(){
+        var name = document.getElementById("name").value;
+        var password = document.getElementById("password").value;
+
+        if(name === "advaith" && password === "123"){
+          
+          window.location.href = "mainpage.html";
+        } else {
+          document.getElementById("message").innerHTML = "WRONG TRY AGAIN";
+        }
+      }
+    </script>
+  </body>
+</html>
